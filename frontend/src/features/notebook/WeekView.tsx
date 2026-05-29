@@ -81,10 +81,7 @@ export const WeekView = ({
         <EmptyScreen
           imageSrc={weekEmptyImg}
           size={400}
-          text={t(
-            'homeworks.week.empty',
-            'Aucune activité en vue cette semaine...',
-          )}
+          text={t('homeworks.week.empty')}
           data-testid="homeworks-empty-week"
         />
       </div>
@@ -141,9 +138,7 @@ export const WeekView = ({
                         }
                         data-testid={`homeworks-status-${group.entries[0]._id}`}
                       >
-                        {allDone
-                          ? t('homeworks.done', 'Fait')
-                          : t('homeworks.todo', 'À faire')}
+                        {allDone ? t('homeworks.done') : t('homeworks.todo')}
                       </span>
                     )}
                   </div>

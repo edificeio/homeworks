@@ -3,6 +3,7 @@ import { resolve } from 'node:path';
 import { loadEnv, ProxyOptions } from 'vite';
 import { defineConfig } from 'vitest/config';
 import tsconfigPaths from 'vite-tsconfig-paths';
+import { serveLocalI18n } from './vite/serveLocalI18n';
 
 // https://vitejs.dev/config/
 export default ({ mode }: { mode: string }) => {
@@ -100,7 +101,7 @@ export default ({ mode }: { mode: string }) => {
       host: 'localhost',
     },
 
-    plugins: [react(), tsconfigPaths()],
+    plugins: [react(), tsconfigPaths(), serveLocalI18n(__dirname)],
 
     build: {
       outDir: './dist',
@@ -122,7 +123,7 @@ export default ({ mode }: { mode: string }) => {
       environment: 'jsdom',
       globals: true,
       include: ['src/**/*.test.{ts,tsx}'],
-      setupFiles: ['./src/mocks/setup.ts'],
+      setupFiles: ['./src/mocks/setup.ts', './src/mocks/i18nTestResources.ts'],
       watch: false,
       clearMocks: true,
       restoreMocks: true,

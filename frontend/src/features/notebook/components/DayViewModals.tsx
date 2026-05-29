@@ -54,11 +54,8 @@ export const DayViewModals = ({
         isOpen={cancelConfirmOpen}
         onCancel={onCancelConfirmClose}
         onSuccess={onCancelConfirm}
-        header={t('homeworks.entry.cancel.title', 'Annuler les modifications')}
-        body={t(
-          'homeworks.entry.cancel.confirm',
-          'Voulez-vous annuler vos modifications ?',
-        )}
+        header={t('homeworks.entry.cancel.title')}
+        body={t('homeworks.entry.cancel.confirm')}
       />
 
       <ConfirmModal
@@ -66,25 +63,16 @@ export const DayViewModals = ({
         isOpen={!!deleteTarget}
         onCancel={onDeleteCancel}
         onSuccess={onDeleteConfirm}
-        header={t('homeworks.entry.delete.title', "Supprimer l'activité")}
-        body={t(
-          'homeworks.entry.delete.confirm',
-          'Confirmez-vous la suppression de cette activité ?',
-        )}
+        header={t('homeworks.entry.delete.title')}
+        body={t('homeworks.entry.delete.confirm')}
       />
 
       <RecurrenceScopeModal
         isOpen={!!scopeModalMode}
         title={
           scopeModalMode === 'modify'
-            ? t(
-                'homeworks.recurrence.modify.title',
-                'Modifier les activités récurrentes',
-              )
-            : t(
-                'homeworks.recurrence.delete.title',
-                'Supprimer les activités récurrentes',
-              )
+            ? t('homeworks.recurrence.modify.title')
+            : t('homeworks.recurrence.delete.title')
         }
         onConfirm={onScopeConfirm}
         onCancel={onScopeCancel}

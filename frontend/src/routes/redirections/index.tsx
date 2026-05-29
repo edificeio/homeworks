@@ -1,8 +1,8 @@
 import { matchPath } from 'react-router-dom';
 
 /**
- * Gere la retrocompatibilite des anciennes URLs AngularJS (hash routing).
- * Redirige les formats #/ancien-chemin vers les nouvelles routes React.
+ * Handles backward compatibility for legacy AngularJS URLs (hash routing).
+ * Redirects #/old-path formats to the new React routes.
  */
 export const manageRedirections = (): string | null => {
   const hash = window.location.hash;

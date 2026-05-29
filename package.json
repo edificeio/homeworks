@@ -15,20 +15,15 @@
   },
   "scripts": {
     "dev": "pnpm -r --parallel dev",
-    "dev:backend": "pnpm run copy:static && pnpm --filter '*-backend' dev",
     "dev:frontend": "pnpm --filter '*-frontend' dev",
     "clean": "pnpm -r --parallel clean && rm -rf node_modules",
     "clean:frontend": "pnpm --filter '*-frontend' clean",
-    "clean:backend": "pnpm --filter '*-backend' clean",
     "clean:client-rest": "pnpm --filter '*-client-rest' clean",
-    "build": "NO_POSTBUILD=1 pnpm -r build && pnpm --filter \"*-backend\" run postbuild",
-    "build:prod": "NODE_ENV=production pnpm -r build:prod && pnpm --filter \"*-backend\" postbuild",
-    "build:backend": "pnpm --filter '*-backend' build",
+    "build": "pnpm -r build",
+    "build:prod": "NODE_ENV=production pnpm -r build:prod",
     "build:frontend": "pnpm --filter '*-frontend' build",
     "build:client-rest": "pnpm --filter '*-client-rest' build",
-    "deploy:prod": "pnpm --filter \"*-backend\" --prod deploy --legacy ${DEPLOY_TARGET}",
     "install:prod": "pnpm -r install",
-    "test:backend": "pnpm --filter '*-backend' test",
     "test:backend:k6": "edifice tests it",
     "test:frontend": "pnpm --filter '*-frontend' test",
     "lint": "pnpm -r lint",
@@ -43,8 +38,7 @@
     "docs:uml:generate:macos": "rm -rf ./docs/output/* && plantuml -tsvg ./docs/uml/**/* -o ${PWD}/docs/output/",
     "docs:uml:install:macos": "brew install plantuml",
     "publish": "X_DOCKER_NPM_TOKEN=${NPM_TOKEN} edifice publish --dry-run=false --debug",
-    "publish:client-rest": "pnpm --filter *-client-rest run publish:all",
-    "copy:static": "rm -rf ./backend/public/* && mkdir -p ./backend/public/ && cp -R ./frontend/dist/*.html ./backend/public/ && cp -R ./frontend/dist/public/* ./backend/public/"
+    "publish:client-rest": "pnpm --filter *-client-rest run publish:all"
   },
   "pnpm": {
     "overrides": {

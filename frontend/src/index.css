@@ -248,6 +248,7 @@ main.bg-white {
 .notebook-side-week-tab-label {
   font-size: 1.4rem;
   letter-spacing: 1px;
+  text-transform: uppercase;
 }
 
 /* Day tabs */

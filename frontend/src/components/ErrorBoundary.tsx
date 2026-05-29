@@ -1,5 +1,6 @@
 import { Component } from 'react';
 import type { ErrorInfo, ReactNode } from 'react';
+import i18n from '../i18n';
 
 interface Props {
   children: ReactNode;
@@ -26,8 +27,10 @@ export class ErrorBoundary extends Component<Props, State> {
       return (
         this.props.fallback ?? (
           <div style={{ padding: '2rem' }}>
-            <p>Une erreur inattendue s'est produite.</p>
-            <a href="/homeworks">Retour à la liste</a>
+            <p>{i18n.t('homeworks.error.unexpected', { ns: 'homeworks' })}</p>
+            <a href="/homeworks">
+              {i18n.t('homeworks.error.back', { ns: 'homeworks' })}
+            </a>
           </div>
         )
       );

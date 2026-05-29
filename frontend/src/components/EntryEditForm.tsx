@@ -38,7 +38,7 @@ export const EntryEditForm = ({
             size="md"
             value={editTitle}
             onChange={(e) => onTitleChange(e.target.value)}
-            placeholder={t('homeworks.entry.title.placeholder', 'Matière')}
+            placeholder={t('homeworks.entry.title.placeholder')}
             data-testid={`homeworks-input-title-${testIdSuffix}`}
             autoFocus
             noValidationIcon
@@ -55,10 +55,7 @@ export const EntryEditForm = ({
               content={entry.value || ''}
               mode="edit"
               variant="outline"
-              placeholder={t(
-                'homeworks.entry.content.placeholder',
-                'Contenu...',
-              )}
+              placeholder={t('homeworks.entry.content.placeholder')}
               onContentChange={({ editor }: { editor: EditorInstance }) =>
                 onEditorChange(editor.isEmpty ? '' : editor.getHTML())
               }
@@ -72,7 +69,7 @@ export const EntryEditForm = ({
               disabled={isLoading}
               data-testid={`homeworks-button-save-${testIdSuffix}`}
             >
-              {t('validate', 'Valider')}
+              {t('validate')}
             </Button>
             <Button
               color="tertiary"
@@ -81,7 +78,7 @@ export const EntryEditForm = ({
               disabled={isLoading}
               data-testid={`homeworks-button-cancel-${testIdSuffix}`}
             >
-              {t('cancel', 'Annuler')}
+              {t('cancel')}
             </Button>
             <Button
               color="tertiary"
@@ -91,7 +88,7 @@ export const EntryEditForm = ({
               disabled={isLoading}
               data-testid={`homeworks-button-recurrence-edit-${testIdSuffix}`}
             >
-              {t('homeworks.recurrence.configure', 'Récurrence')}
+              {t('homeworks.recurrence.configure')}
             </Button>
           </Flex>
         </Flex>

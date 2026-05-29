@@ -21,8 +21,8 @@ const RecurrenceBadge = ({
   const repeat = repeats.find((r) => r.id === entry.repeatId);
   const freqLabel =
     repeat?.pattern.paceSize === 2
-      ? t('homeworks.recurrence.biweekly.label', 'toutes les 2 semaines')
-      : t('homeworks.recurrence.weekly.label', 'toutes les semaines');
+      ? t('homeworks.recurrence.biweekly.label')
+      : t('homeworks.recurrence.weekly.label');
   const endDateLabel = repeat?.endDate
     ? new Date(repeat.endDate + 'T00:00:00').toLocaleDateString('fr-FR', {
         day: '2-digit',
@@ -39,16 +39,20 @@ const RecurrenceBadge = ({
         variant="ghost"
         color="primary"
         onClick={() => canEdit && onRecurrenceOpen()}
-        aria-label={t('homeworks.recurrent', 'Activité récurrente')}
-        title={`Cette activité a lieu ${freqLabel} jusqu'au ${endDateLabel}`}
+        aria-label={t('homeworks.recurrent')}
+        title={t('homeworks.recurrence.tooltip', {
+          freq: freqLabel,
+          date: endDateLabel,
+        })}
         disabled={!canEdit}
         className="hw-recurrence-btn"
         data-testid={`homeworks-button-recurrence-${entry._id}`}
       />
       <div className="hw-tooltip-content">
-        Cette activité a lieu <strong>{freqLabel}</strong>
+        {t('homeworks.recurrence.tooltip.prefix')} <strong>{freqLabel}</strong>
         <br />
-        jusqu'au <strong>{endDateLabel}</strong>
+        {t('homeworks.recurrence.tooltip.until')}{' '}
+        <strong>{endDateLabel}</strong>
       </div>
     </div>
   );
@@ -115,11 +119,7 @@ export const EntryReadView = ({
             <Switch
               checked={isFinished}
               onChange={onToggleStatus}
-              label={
-                isFinished
-                  ? t('homeworks.done', 'Fait')
-                  : t('homeworks.todo', 'À faire')
-              }
+              label={isFinished ? t('homeworks.done') : t('homeworks.todo')}
               data-testid={`homeworks-switch-status-${entry._id}`}
             />
           </div>
@@ -145,7 +145,7 @@ export const EntryReadView = ({
             onClick={onDelete}
             disabled={isLoading}
             data-testid={`homeworks-button-delete-${entry._id}`}
-            aria-label={t('delete', 'Supprimer')}
+            aria-label={t('delete')}
           />
         </div>
       )}

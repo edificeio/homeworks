@@ -106,7 +106,7 @@ export const NotebookRoute = () => {
   const weekLabel = useMemo(() => {
     const sundayDate = new Date(weekStart);
     sundayDate.setDate(sundayDate.getDate() + 6);
-    return `${t('homeworks.week.of', 'Semaine du')} ${weekDates[0].date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })} ${t('homeworks.week.to', 'au')} ${sundayDate.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })}`;
+    return `${t('homeworks.week.of')} ${weekDates[0].date.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })} ${t('homeworks.week.to')} ${sundayDate.toLocaleDateString(i18n.language, { day: 'numeric', month: 'long' })}`;
   }, [weekStart, weekDates, t, i18n.language]);
 
   const modifiedLabel = useMemo(() => {
@@ -130,8 +130,8 @@ export const NotebookRoute = () => {
   if (!notebook) {
     return (
       <div className="notebook">
-        <p>{t('homeworks.notebook.notfound', 'Carnet introuvable.')}</p>
-        <a href="/homeworks">{t('homeworks.back', 'Retour à la liste')}</a>
+        <p>{t('homeworks.notebook.notfound')}</p>
+        <a href="/homeworks">{t('homeworks.back')}</a>
       </div>
     );
   }
@@ -155,7 +155,7 @@ export const NotebookRoute = () => {
   return (
     <div className="notebook" data-testid="homeworks-notebook">
       <h1 className="notebook-breadcrumb">
-        <a href="/homeworks">{t('homeworks.title', "Carnet d'activités")}</a>
+        <a href="/homeworks">{t('homeworks.breadcrumb.home')}</a>
       </h1>
 
       <div className="notebook-card">
@@ -168,11 +168,11 @@ export const NotebookRoute = () => {
                 className={`notebook-side-week-tab${viewMode === 'week' ? ' active' : ''}`}
                 onClick={handleBackToWeek}
                 data-testid="homeworks-button-week-tab"
-                aria-label={t('homeworks.week', 'Semaine')}
+                aria-label={t('homeworks.week')}
                 type="button"
               >
                 <span className="notebook-side-week-tab-label">
-                  {t('homeworks.week', 'SEMAINE')}
+                  {t('homeworks.week')}
                 </span>
               </button>
 

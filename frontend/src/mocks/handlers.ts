@@ -1,4 +1,14 @@
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { HttpResponse, http } from 'msw';
+
+/** Local homeworks i18n bundle, so translations resolve in component tests. */
+const homeworksI18n = JSON.parse(
+  readFileSync(
+    resolve(process.cwd(), '../backend/src/main/resources/i18n/fr.json'),
+    'utf-8',
+  ),
+);
 
 /**
  * DO NOT MODIFY
@@ -229,4 +239,7 @@ const defaultHandlers = [
  * MSW Handlers
  * Mock HTTP methods for your own application
  */
-export const handlers = [...defaultHandlers];
+export const handlers = [
+  ...defaultHandlers,
+  http.get('/homeworks/i18n', () => HttpResponse.json(homeworksI18n)),
+];

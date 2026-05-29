@@ -8,13 +8,13 @@ describe('DaySidebar', () => {
     onDayClick: vi.fn(),
   };
 
-  it('should render 6 day tabs', () => {
+  it('should render 6 day tabs', async () => {
     render(<DaySidebar {...defaultProps} />);
 
     const tabs = screen.getAllByRole('button');
     expect(tabs).toHaveLength(6);
-    expect(screen.getByText('LUNDI')).toBeInTheDocument();
-    expect(screen.getByText('SAMEDI')).toBeInTheDocument();
+    expect(await screen.findByText('Lundi')).toBeInTheDocument();
+    expect(await screen.findByText('Samedi')).toBeInTheDocument();
   });
 
   it('should call onDayClick when a tab is clicked', async () => {
@@ -22,7 +22,7 @@ describe('DaySidebar', () => {
     const onDayClick = vi.fn();
     render(<DaySidebar {...defaultProps} onDayClick={onDayClick} />);
 
-    await user.click(screen.getByText('MERCREDI'));
+    await user.click(await screen.findByText('Mercredi'));
     expect(onDayClick).toHaveBeenCalledWith('wednesday');
   });
 });

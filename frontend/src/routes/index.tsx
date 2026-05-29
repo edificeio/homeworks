@@ -42,6 +42,8 @@ const routes = (_queryClient: QueryClient): RouteObject[] => [
 export const basename = import.meta.env.PROD ? '/homeworks' : '/';
 
 export const router = (queryClient: QueryClient) => {
+  // Initial load / refresh: convert the legacy hash URL BEFORE creating the
+  // router, so React Router starts directly on the correct route.
   const redirectPath = manageRedirections();
 
   if (redirectPath) {
@@ -49,7 +51,21 @@ export const router = (queryClient: QueryClient) => {
       window.location.origin + basename.replace(/\/$/g, '') + redirectPath;
     window.history.replaceState(null, '', newUrl);
   }
-  return createBrowserRouter(routes(queryClient), {
+
+  const browserRouter = createBrowserRouter(routes(queryClient), {
     basename,
   });
+
+  // Navigation from the explorer (app already loaded): ode-explorer does a
+  // window.open to a #/view-homeworks/:id URL, which only changes the hash => no
+  // reload, so the block above does not re-run. Replay the redirection on
+  // hashchange to route to the matching React route.
+  window.addEventListener('hashchange', () => {
+    const liveRedirect = manageRedirections();
+    if (liveRedirect) {
+      browserRouter.navigate(liveRedirect, { replace: true });
+    }
+  });
+
+  return browserRouter;
 };

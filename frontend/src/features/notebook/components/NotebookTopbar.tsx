@@ -44,7 +44,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
         <Flex align="center" gap="8" className="notebook-topbar-nav">
           <IconButton
             icon={<IconRafterLeft />}
-            aria-label={t('homeworks.previous.week', 'Semaine précédente')}
+            aria-label={t('homeworks.previous.week')}
             onClick={onPreviousWeek}
             variant="ghost"
             color="primary"
@@ -53,7 +53,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
           <div className="hw-week-picker-wrapper">
             <IconButton
               icon={<IconCalendar />}
-              aria-label={t('homeworks.pick.week', 'Choisir une semaine')}
+              aria-label={t('homeworks.pick.week')}
               onClick={() => weekPickerRef.current?.showPicker()}
               variant="ghost"
               color="primary"
@@ -70,7 +70,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
           </div>
           <IconButton
             icon={<IconRafterRight />}
-            aria-label={t('homeworks.next.week', 'Semaine suivante')}
+            aria-label={t('homeworks.next.week')}
             onClick={onNextWeek}
             variant="ghost"
             color="primary"
@@ -88,7 +88,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
       <Flex align="center" gap="8" className="notebook-topbar-day-nav">
         <IconButton
           icon={<IconRafterLeft />}
-          aria-label={t('homeworks.back.to.week', 'Retour à la semaine')}
+          aria-label={t('homeworks.back.to.week')}
           onClick={onBackToWeek}
           variant="ghost"
           color="primary"
@@ -103,7 +103,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
           disabled={isMutating}
           data-testid="homeworks-button-add-entry"
         >
-          {t('homeworks.entry.add', 'Créer')}
+          {t('homeworks.entry.add')}
         </Button>
       )}
     </>

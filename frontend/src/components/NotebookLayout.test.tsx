@@ -21,8 +21,9 @@ describe('NotebookLayout', () => {
     );
 
     const book = screen.getByTestId('homeworks-notebook-book');
-    // jsdom normalizes hex colors to rgb()
-    expect(book.style.borderTopColor).toBe('rgb(70, 191, 175)');
-    expect(book.style.borderBottomColor).toBe('rgb(70, 191, 175)');
+    // The component drives the border color through a CSS custom property
+    expect(book.style.getPropertyValue('--notebook-border-color')).toBe(
+      'var(--hw-monday)',
+    );
   });
 });

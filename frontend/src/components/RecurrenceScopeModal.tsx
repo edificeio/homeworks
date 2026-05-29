@@ -6,23 +6,10 @@ import type { RecurrenceScope } from '~/models';
 const SCOPE_OPTIONS: {
   value: RecurrenceScope;
   labelKey: string;
-  defaultLabel: string;
 }[] = [
-  {
-    value: 'ONE',
-    labelKey: 'homeworks.recurrence.scope.one',
-    defaultLabel: 'Uniquement cette activité',
-  },
-  {
-    value: 'FUTURE',
-    labelKey: 'homeworks.recurrence.scope.future',
-    defaultLabel: 'Cette activité et toutes les prochaines',
-  },
-  {
-    value: 'ALL',
-    labelKey: 'homeworks.recurrence.scope.all',
-    defaultLabel: 'Toutes les activités',
-  },
+  { value: 'ONE', labelKey: 'homeworks.recurrence.scope.one' },
+  { value: 'FUTURE', labelKey: 'homeworks.recurrence.scope.future' },
+  { value: 'ALL', labelKey: 'homeworks.recurrence.scope.all' },
 ];
 
 interface RecurrenceScopeModalProps {
@@ -63,7 +50,7 @@ export const RecurrenceScopeModal = ({
           {SCOPE_OPTIONS.map((opt) => (
             <Radio
               key={opt.value}
-              label={t(opt.labelKey, opt.defaultLabel)}
+              label={t(opt.labelKey)}
               name="recurrence-scope"
               value={opt.value}
               model={scope}
@@ -80,14 +67,14 @@ export const RecurrenceScopeModal = ({
           onClick={onCancel}
           data-testid="homeworks-button-scope-cancel"
         >
-          {t('cancel', 'Annuler')}
+          {t('cancel')}
         </Button>
         <Button
           color="primary"
           onClick={() => onConfirm(scope)}
           data-testid="homeworks-button-scope-confirm"
         >
-          {t('confirm', 'Confirmer')}
+          {t('confirm')}
         </Button>
       </Modal.Footer>
     </Modal>

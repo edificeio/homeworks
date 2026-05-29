@@ -43,22 +43,22 @@ export const RecurrenceModal = ({
 
   const ALL_DAYS = useMemo<{ value: DayOfWeek; label: string }[]>(
     () => [
-      { value: DayOfWeek.M, label: t('homeworks.day.short.monday', 'L') },
-      { value: DayOfWeek.Tu, label: t('homeworks.day.short.tuesday', 'M') },
-      { value: DayOfWeek.W, label: t('homeworks.day.short.wednesday', 'Me') },
-      { value: DayOfWeek.Th, label: t('homeworks.day.short.thursday', 'J') },
-      { value: DayOfWeek.F, label: t('homeworks.day.short.friday', 'V') },
-      { value: DayOfWeek.Sa, label: t('homeworks.day.short.saturday', 'S') },
+      { value: DayOfWeek.M, label: t('homeworks.day.short.monday') },
+      { value: DayOfWeek.Tu, label: t('homeworks.day.short.tuesday') },
+      { value: DayOfWeek.W, label: t('homeworks.day.short.wednesday') },
+      { value: DayOfWeek.Th, label: t('homeworks.day.short.thursday') },
+      { value: DayOfWeek.F, label: t('homeworks.day.short.friday') },
+      { value: DayOfWeek.Sa, label: t('homeworks.day.short.saturday') },
     ],
     [t],
   );
 
   const PACE_OPTIONS = useMemo(
     () => [
-      { value: '1', label: t('homeworks.recurrence.weekly', 'Chaque semaine') },
+      { value: '1', label: t('homeworks.recurrence.weekly') },
       {
         value: '2',
-        label: t('homeworks.recurrence.biweekly', 'Toutes les 2 semaines'),
+        label: t('homeworks.recurrence.biweekly'),
       },
     ],
     [t],
@@ -140,145 +140,135 @@ export const RecurrenceModal = ({
   if (!isOpen) return null;
 
   return (
-    <Modal isOpen={isOpen} onModalClose={handleCancel} id="recurrence-modal">
-      <Modal.Header onModalClose={handleCancel}>
-        {t('homeworks.recurrence.title', 'Récurrence')}
-      </Modal.Header>
-      <Modal.Body>
-        <Flex direction="column" gap="16">
-          {/* Frequency + Days on the same row */}
-          <Flex gap="16" align="start" justify="between">
-            <Flex
-              direction="column"
-              gap="8"
-              className="recurrence-frequency-col"
-            >
-              <p className="recurrence-section-label">
-                {t('homeworks.recurrence.frequency', 'Fréquence')}
-              </p>
-              <Select
-                options={PACE_OPTIONS}
-                placeholderOption={t(
-                  'homeworks.recurrence.select.frequency',
-                  'Sélectionner la fréquence',
-                )}
-                selectedValue={selectedPace}
-                onValueChange={(opt) =>
-                  setPaceSize(
-                    Number(
-                      typeof opt === 'object'
-                        ? (opt as { value: string }).value
-                        : opt,
-                    ),
-                  )
-                }
-                block
-                data-testid="homeworks-select-pace"
-              />
-            </Flex>
+    <>
+      <Modal isOpen={isOpen} onModalClose={handleCancel} id="recurrence-modal">
+        <Modal.Header onModalClose={handleCancel}>
+          {t('homeworks.recurrence.title')}
+        </Modal.Header>
+        <Modal.Body>
+          <Flex direction="column" gap="16">
+            {/* Frequency + Days on the same row */}
+            <Flex gap="16" align="start" justify="between">
+              <Flex
+                direction="column"
+                gap="8"
+                className="recurrence-frequency-col"
+              >
+                <p className="recurrence-section-label">
+                  {t('homeworks.recurrence.frequency')}
+                </p>
+                <Select
+                  options={PACE_OPTIONS}
+                  placeholderOption={t('homeworks.recurrence.select.frequency')}
+                  selectedValue={selectedPace}
+                  onValueChange={(opt) =>
+                    setPaceSize(
+                      Number(
+                        typeof opt === 'object'
+                          ? (opt as { value: string }).value
+                          : opt,
+                      ),
+                    )
+                  }
+                  block
+                  data-testid="homeworks-select-pace"
+                />
+              </Flex>
 
-            <Flex direction="column" gap="8">
-              <p className="recurrence-section-label">
-                {t('homeworks.recurrence.days', 'Jours')}
-              </p>
-              <Flex gap="8" wrap="wrap">
-                {ALL_DAYS.map(({ value, label }) => (
-                  <Checkbox
-                    key={value}
-                    checked={days.includes(value)}
-                    onChange={() => toggleDay(value)}
-                    label={label}
-                    disabled={value === currentDow}
-                    data-testid={`homeworks-checkbox-day-${value}`}
-                  />
-                ))}
+              <Flex direction="column" gap="8">
+                <p className="recurrence-section-label">
+                  {t('homeworks.recurrence.days')}
+                </p>
+                <Flex gap="8" wrap="wrap">
+                  {ALL_DAYS.map(({ value, label }) => (
+                    <Checkbox
+                      key={value}
+                      checked={days.includes(value)}
+                      onChange={() => toggleDay(value)}
+                      label={label}
+                      disabled={value === currentDow}
+                      data-testid={`homeworks-checkbox-day-${value}`}
+                    />
+                  ))}
+                </Flex>
               </Flex>
             </Flex>
+
+            {/* End date — native input for reliable controlled behaviour */}
+            <div>
+              <p className="recurrence-section-label">
+                {t('homeworks.recurrence.enddate')}
+              </p>
+              <input
+                type="date"
+                value={endDate}
+                onChange={(e) => setEndDate(e.target.value)}
+                className="hw-entry-input"
+                data-testid="homeworks-input-enddate"
+              />
+            </div>
+
+            {occurrenceCount > 0 && (
+              <p className="recurrence-count">
+                {t('homeworks.recurrence.count', {
+                  count: occurrenceCount,
+                })}
+              </p>
+            )}
           </Flex>
-
-          {/* End date — native input for reliable controlled behaviour */}
-          <div>
-            <p className="recurrence-section-label">
-              {t('homeworks.recurrence.enddate', 'Date de fin')}
-            </p>
-            <input
-              type="date"
-              value={endDate}
-              onChange={(e) => setEndDate(e.target.value)}
-              className="hw-entry-input"
-              data-testid="homeworks-input-enddate"
-            />
-          </div>
-
-          {occurrenceCount > 0 && (
-            <p className="recurrence-count">
-              {t('homeworks.recurrence.count', {
-                defaultValue: '[[count]] occurrence(s) prévue(s)',
-                count: occurrenceCount,
-              })}
-            </p>
+        </Modal.Body>
+        <Modal.Footer>
+          {initialRepeat && onRemove && (
+            <Button
+              color="danger"
+              variant="ghost"
+              onClick={() => setRemoveConfirmOpen(true)}
+              data-testid="homeworks-button-recurrence-remove"
+            >
+              {t('homeworks.recurrence.remove')}
+            </Button>
           )}
-        </Flex>
-      </Modal.Body>
-      <Modal.Footer>
-        {initialRepeat && onRemove && (
           <Button
-            color="danger"
+            color="tertiary"
             variant="ghost"
-            onClick={() => setRemoveConfirmOpen(true)}
-            data-testid="homeworks-button-recurrence-remove"
+            onClick={handleCancel}
+            data-testid="homeworks-button-recurrence-cancel"
           >
-            {t('homeworks.recurrence.remove', 'Supprimer la récurrence')}
+            {t('cancel')}
           </Button>
-        )}
-        <Button
-          color="tertiary"
-          variant="ghost"
-          onClick={handleCancel}
-          data-testid="homeworks-button-recurrence-cancel"
-        >
-          {t('cancel', 'Annuler')}
-        </Button>
-        <Button
-          color="primary"
-          onClick={handleSave}
-          disabled={!isValid}
-          data-testid="homeworks-button-recurrence-save"
-        >
-          {t('validate', 'Valider')}
-        </Button>
-      </Modal.Footer>
-      <ConfirmModal
-        id="homeworks-confirm-cancel-recurrence"
-        isOpen={cancelConfirmOpen}
-        onCancel={() => setCancelConfirmOpen(false)}
-        onSuccess={onCancel}
-        header={t(
-          'homeworks.recurrence.cancel.title',
-          'Annuler les modifications',
-        )}
-        body={t(
-          'homeworks.recurrence.cancel.confirm',
-          'Voulez-vous annuler vos modifications ?',
-        )}
-      />
-      <ConfirmModal
-        id="homeworks-confirm-remove-recurrence"
-        isOpen={removeConfirmOpen}
-        onCancel={() => setRemoveConfirmOpen(false)}
-        onSuccess={() => {
-          setRemoveConfirmOpen(false);
-          onRemove?.();
-        }}
-        header={t(
-          'homeworks.recurrence.remove.title',
-          'Suppression de la récurrence de votre activité',
-        )}
-        body={t(
-          'homeworks.recurrence.remove.confirm',
-          "Vous allez supprimer la récurrence de l'activité. Toutes les autres occurrences seront supprimées à l'exception de celle-ci.",
-        )}
-      />
-    </Modal>
+          <Button
+            color="primary"
+            onClick={handleSave}
+            disabled={!isValid}
+            data-testid="homeworks-button-recurrence-save"
+          >
+            {t('validate')}
+          </Button>
+        </Modal.Footer>
+      </Modal>
+      {cancelConfirmOpen && (
+        <ConfirmModal
+          id="homeworks-confirm-cancel-recurrence"
+          isOpen={cancelConfirmOpen}
+          onCancel={() => setCancelConfirmOpen(false)}
+          onSuccess={onCancel}
+          header={t('homeworks.recurrence.cancel.title')}
+          body={t('homeworks.recurrence.cancel.confirm')}
+        />
+      )}
+      {removeConfirmOpen && (
+        <ConfirmModal
+          id="homeworks-confirm-remove-recurrence"
+          isOpen={removeConfirmOpen}
+          onCancel={() => setRemoveConfirmOpen(false)}
+          onSuccess={() => {
+            setRemoveConfirmOpen(false);
+            onRemove?.();
+          }}
+          header={t('homeworks.recurrence.remove.title')}
+          body={t('homeworks.recurrence.remove.confirm')}
+        />
+      )}
+    </>
   );
 };

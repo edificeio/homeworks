@@ -149,10 +149,7 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
           <EmptyScreen
             imageSrc={emptyScreenImg}
             size={200}
-            text={t(
-              'homeworks.day.empty',
-              "Il n'y a pas d'activité aujourd'hui.",
-            )}
+            text={t('homeworks.day.empty')}
             data-testid="homeworks-empty-day"
           />
         </div>
@@ -227,10 +224,7 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
           {entries.length === 0 && !newEntry && canEdit && (
             <EmptyScreen
               imageSrc={emptyScreenImg}
-              text={t(
-                'homeworks.day.empty',
-                "Il n'y a pas d'activité aujourd'hui.",
-              )}
+              text={t('homeworks.day.empty')}
               data-testid="homeworks-empty-day"
             />
           )}

@@ -16,7 +16,7 @@ export const NotebookMetadata = ({
       <h2>{notebook.title}</h2>
       {notebook.owner && (
         <em>
-          {t('homeworks.notebook.of', 'Carnet de')}{' '}
+          {t('homeworks.notebook.of')}{' '}
           <a
             className="notebook-owner-link"
             href={`/userbook/annuaire#${notebook.owner.userId}`}
@@ -25,8 +25,7 @@ export const NotebookMetadata = ({
           </a>
           {modifiedLabel && (
             <>
-              . {t('homeworks.last.modified', 'Dernière modification le')}{' '}
-              {modifiedLabel}.
+              . {t('homeworks.last.modified')} {modifiedLabel}.
             </>
           )}
         </em>

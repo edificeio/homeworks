@@ -45,15 +45,10 @@ export const useModifyEntry = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.confirm',
-          "L'activité a bien été enregistrée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.confirm'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -70,15 +65,10 @@ export const useDeleteEntry = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.remove',
-          "L'activité a bien été supprimée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.remove'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -95,10 +85,10 @@ export const useUpdateEntryStatus = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.entryStatus(homeworkId),
       });
-      toast.success(t('homeworks.status.saved', 'Sauvegardé avec succès'));
+      toast.success(t('homeworks.status.saved'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -115,15 +105,10 @@ export const useCreateRepeat = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.confirm',
-          "L'activité a bien été enregistrée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.confirm'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -140,15 +125,10 @@ export const useDeleteRepeat = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.remove',
-          "L'activité a bien été supprimée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.remove'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -165,15 +145,10 @@ export const useModifyRecurrenceEntries = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.confirm',
-          "L'activité a bien été enregistrée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.confirm'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };
@@ -190,15 +165,10 @@ export const useDeleteRecurrenceEntries = (homeworkId: string) => {
       queryClient.invalidateQueries({
         queryKey: homeworkKeys.detail(homeworkId),
       });
-      toast.success(
-        t(
-          'homeworks.save.modification.remove',
-          "L'activité a bien été supprimée",
-        ),
-      );
+      toast.success(t('homeworks.save.modification.remove'));
     },
     onError: () => {
-      toast.error(t('homeworks.error', "Une erreur s'est produite"));
+      toast.error(t('homeworks.error'));
     },
   });
 };

@@ -20,6 +20,8 @@
 **/dist
 **/.DS_Store
 **/view
+# Front assets generated into the backend jar by `copy:static`
+/backend/src/main/resources/public
 bower_components/
 node_modules/
 rev-manifest.json
