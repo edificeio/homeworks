@@ -11,15 +11,21 @@ pipeline {
           }
         }
       }
-      stage('Build') {
-        steps {
-          checkout scm
+    }
+    stage('Build Front') {
+      steps {
+        sh './build.sh build'
+      }
+    }
+    stage('Build Backend') {
+      steps {
+        dir('backend') {
           sh './build.sh init clean install publish'
         }
       }
-      stage('Build image') {
+    stage('Build image') {
         steps {
-          sh './edifice image --rebuild=false'
+          sh 'edifice image --rebuild=false'
         }
       }
     }

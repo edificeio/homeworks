@@ -1,0 +1,4 @@
+packages:
+  - 'client/rest'
+  - 'frontend'
+  - 'backend'
