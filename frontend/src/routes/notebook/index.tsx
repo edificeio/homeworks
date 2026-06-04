@@ -231,7 +231,12 @@ export const NotebookRoute = () => {
               </div>
             </NotebookLayout>
           </ErrorBoundary>
-          <DaySidebar activeDay={selectedDay} onDayClick={handleDayClick} />
+          <DaySidebar
+            activeDay={selectedDay}
+            onDayClick={handleDayClick}
+            weekActive={viewMode === 'week'}
+            onWeekClick={handleBackToWeek}
+          />
         </div>
       </div>
     </div>
