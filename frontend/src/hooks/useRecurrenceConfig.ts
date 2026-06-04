@@ -13,7 +13,6 @@ interface UseRecurrenceConfigParams {
 
 export const useRecurrenceConfig = ({
   newEntry,
-  pendingRepeat,
   setPendingRepeat,
   dateStr,
   repeats,

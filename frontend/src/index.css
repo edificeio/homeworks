@@ -90,7 +90,10 @@
 
 /* Book container — top/bottom/right blue border + spiral background (repeat-y) */
 .notebook-book {
-  width: 875px;
+  /* Fluid: keep the 875px design width but shrink to fit narrow desktops so the
+     day tabs and spiral never overflow the card (down to the 800px breakpoint). */
+  flex: 0 1 875px;
+  min-width: 0;
   padding-bottom: 16px;
   position: relative;
   max-height: 100%;
@@ -196,7 +199,10 @@
 
 /* Content — main white area inside the notebook */
 .notebook-content {
-  width: 808px;
+  /* Fluid: fills the book width minus the spiral binding gutter (margin-left),
+     so it shrinks with the book instead of forcing a fixed 808px width. */
+  width: auto;
+  min-width: 0;
   margin-left: 60px;
   padding: 15px;
   overflow: auto;
@@ -624,7 +630,7 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: stretch;
-    gap: 6px;
+    gap: 16px 8px;
     order: -1;
     margin: 0 0 16px;
     padding: 4px 0;
@@ -663,12 +669,15 @@
     white-space: nowrap;
   }
 
-  /* Inline "Semaine" tab — own full-width row above the day tabs */
+  /* Inline "Semaine" tab — own full-width row above the day tabs.
+     Per design: always keep its active (full) color, whatever view is shown
+     — so it never dims to the inactive 0.6 opacity like the day tabs. */
   .notebook-side-tab-week {
     display: flex;
     flex-basis: 100%;
     background-color: var(--hw-border);
     order: -1;
+    opacity: 1;
   }
 
   .notebook-side-tab-week .notebook-side-tab-short {

@@ -21,6 +21,7 @@ import {
 } from '~/store/notebook';
 import { useWeekDates } from '~/hooks';
 import { getMonday } from '~/utils/dates';
+import { canContribute } from '~/utils/rights';
 import type { WeekdayName } from '~/models';
 import { WEEKDAYS } from '~/config';
 import { useNotebookMutations } from '~/hooks';
@@ -69,16 +70,13 @@ export const NotebookRoute = () => {
 
   const weekDates = useWeekDates(weekStart);
 
-  const canToggleStatus =
+  const isStudentOrParent =
     user?.type === 'ELEVE' || user?.type === 'PERSRELELEVE';
   const isOwner = notebook?.owner?.userId === user?.userId;
-  const hasSharedEditRight =
-    notebook?.shared?.some(
-      (s: Record<string, unknown>) =>
-        s['userId'] === user?.userId &&
-        (s['homeworks.contrib'] === true || s['homeworks.manager'] === true),
-    ) ?? false;
-  const canEdit = isOwner || hasSharedEditRight;
+  const canEdit = isOwner || canContribute(notebook?.shared, user);
+  // Students/parents only get the done/todo toggles with a read-only share.
+  // With a contributor/manager share they contribute instead (no toggles).
+  const canToggleStatus = isStudentOrParent && !canEdit;
 
   const handleWeekPick = useCallback(
     (e: React.ChangeEvent<HTMLInputElement>) => {

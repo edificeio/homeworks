@@ -76,12 +76,12 @@ export interface Notebook {
   repeats?: Repeat[];
   /** Sharing configuration */
   shared?: Array<Record<string, unknown>>;
-  /** Creation date */
-  created?: { $date: string };
-  /** Last modification date */
-  modified?: { $date: string };
-  /** Last entries modification date */
-  entriesModified?: { $date: string };
+  /** Creation date (epoch millis) */
+  created?: { $date: number };
+  /** Last modification date (epoch millis) */
+  modified?: { $date: number };
+  /** Last entries modification date (epoch millis) */
+  entriesModified?: { $date: number };
 }
 
 /** Entry completion status for a user */
