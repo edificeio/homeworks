@@ -54,6 +54,7 @@ export const RecurrenceScopeModal = ({
               name="recurrence-scope"
               value={opt.value}
               model={scope}
+              checked={scope === opt.value}
               onChange={() => setScope(opt.value)}
               data-testid={`homeworks-radio-scope-${opt.value.toLowerCase()}`}
             />

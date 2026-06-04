@@ -139,9 +139,20 @@ export const RecurrenceModal = ({
 
   if (!isOpen) return null;
 
+  // While a confirmation dialog is open, hide the underlying recurrence modal.
+  // The edifice Modal/ConfirmModal render inline with shared Bootstrap z-indexes,
+  // so a stacked confirm modal's backdrop falls *behind* this modal, leaving it
+  // un-dimmed and the UI unreadable. Showing only one modal at a time avoids that.
+  // This component stays mounted, so its state is preserved if the user cancels.
+  const confirmOpen = cancelConfirmOpen || removeConfirmOpen;
+
   return (
     <>
-      <Modal isOpen={isOpen} onModalClose={handleCancel} id="recurrence-modal">
+      <Modal
+        isOpen={isOpen && !confirmOpen}
+        onModalClose={handleCancel}
+        id="recurrence-modal"
+      >
         <Modal.Header onModalClose={handleCancel}>
           {t('homeworks.recurrence.title')}
         </Modal.Header>

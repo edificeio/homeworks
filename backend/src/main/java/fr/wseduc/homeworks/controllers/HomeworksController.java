@@ -96,6 +96,20 @@ public class HomeworksController extends MongoDbControllerHelper {
 		eventHelper.onAccess(request);
 	}
 
+	/**
+	 * Serves the SPA entry point for client-side (history mode) routes.
+	 * The React router uses browser history (e.g. /homeworks/id/:resourceId), so on a
+	 * page refresh the browser hits the backend with the deep path. Without this route
+	 * the server returns a 404; here we serve index.html and let the client router resolve it.
+	 * @param request Incoming request
+	 */
+	@Get("/id/:resourceId")
+	@SecuredAction(read_only)
+	public void viewNotebook(HttpServerRequest request) {
+		renderView(request, new JsonObject(), "index.html", null);
+		eventHelper.onAccess(request);
+	}
+
 	//////////////
 	//// CRUD ////
 	//////////////
