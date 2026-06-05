@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useRef } from 'react';
+import { useCallback, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { LoadingScreen } from '@edifice.io/react';
 import { useTranslation } from 'react-i18next';
@@ -56,6 +56,8 @@ export const NotebookRoute = () => {
 
   const dayViewRef = useRef<DayViewHandle>(null);
   const weekPickerRef = useRef<HTMLInputElement>(null);
+  // True while the day view has an entry being created/edited — disables "Créer"
+  const [isDayEditing, setIsDayEditing] = useState(false);
 
   const viewMode = useViewMode();
   const weekStart = useWeekStart();
@@ -190,6 +192,7 @@ export const NotebookRoute = () => {
                     selectedDateLabel={selectedDateLabel}
                     canEdit={canEdit}
                     isMutating={isMutating}
+                    isEditing={isDayEditing}
                     dayViewRef={dayViewRef}
                     onBackToWeek={handleBackToWeek}
                   />
@@ -216,6 +219,7 @@ export const NotebookRoute = () => {
                       canEdit={canEdit}
                       isLoading={isMutating}
                       repeats={repeats}
+                      onEditingChange={setIsDayEditing}
                       onToggleStatus={handleToggleStatus}
                       onSaveEntry={handleSaveEntry}
                       onDeleteEntry={handleDeleteEntry}

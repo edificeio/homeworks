@@ -1,4 +1,4 @@
-import { forwardRef, useImperativeHandle } from 'react';
+import { forwardRef, useEffect, useImperativeHandle } from 'react';
 import { useTranslation } from 'react-i18next';
 import { EmptyScreen } from '@edifice.io/react';
 import type {
@@ -30,6 +30,8 @@ interface DayViewProps {
   canEdit?: boolean;
   /** Whether a mutation is in progress (disables action buttons) */
   isLoading?: boolean;
+  /** Notifies the parent when an entry is being created/edited (to disable "Créer") */
+  onEditingChange?: (isEditing: boolean) => void;
   /** Active repeat patterns from the notebook */
   repeats?: Repeat[];
   /** Callback to toggle entry status */
@@ -70,6 +72,7 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
       canEdit = false,
       isLoading = false,
       repeats = [],
+      onEditingChange,
       onToggleStatus,
       onSaveEntry,
       onDeleteEntry,
@@ -140,6 +143,13 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
     useImperativeHandle(ref, () => ({ addEntry: handleAddEntry }), [
       handleAddEntry,
     ]);
+
+    // editingId is set both when editing an existing entry and when creating a
+    // new one — in both cases the "Créer" button must be disabled so it can't
+    // be confused with "Valider" nor silently discard the in-progress edit.
+    useEffect(() => {
+      onEditingChange?.(editingId !== null);
+    }, [editingId, onEditingChange]);
 
     const entries = day?.entries ?? [];
 

@@ -19,6 +19,8 @@ interface DayTopbarProps {
   selectedDateLabel: string;
   canEdit: boolean;
   isMutating: boolean;
+  /** True while an entry is being created/edited — disables the "Créer" button */
+  isEditing: boolean;
   dayViewRef: React.RefObject<DayViewHandle>;
   onBackToWeek: () => void;
 }
@@ -81,8 +83,14 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
     );
   }
 
-  const { selectedDateLabel, canEdit, isMutating, dayViewRef, onBackToWeek } =
-    props;
+  const {
+    selectedDateLabel,
+    canEdit,
+    isMutating,
+    isEditing,
+    dayViewRef,
+    onBackToWeek,
+  } = props;
   return (
     <>
       <Flex align="center" gap="8" className="notebook-topbar-day-nav">
@@ -100,7 +108,7 @@ export const NotebookTopbar = (props: NotebookTopbarProps) => {
         <Button
           color="primary"
           onClick={() => dayViewRef.current?.addEntry()}
-          disabled={isMutating}
+          disabled={isMutating || isEditing}
           data-testid="homeworks-button-add-entry"
         >
           {t('homeworks.entry.add')}
