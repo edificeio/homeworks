@@ -13,7 +13,6 @@ export const NotebookMetadata = ({
   const { t } = useTranslation('homeworks');
   return (
     <div className="notebook-metadata" data-testid="homeworks-metadata">
-      <h2>{notebook.title}</h2>
       {notebook.owner && (
         <em>
           {t('homeworks.notebook.of')}{' '}

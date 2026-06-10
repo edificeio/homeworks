@@ -2,12 +2,12 @@
 /* Faithfully reproducing legacy notebook appearance */
 
 :root {
-  --hw-monday: #46bfaf;
-  --hw-tuesday: #b3a2c7;
-  --hw-wednesday: #83c4e2;
-  --hw-thursday: #e6a1a1;
-  --hw-friday: #ff8d6e;
-  --hw-saturday: #ecbe30;
+  --hw-monday: var(--edifice-green);
+  --hw-tuesday: var(--edifice-purple);
+  --hw-wednesday: var(--edifice-blue);
+  --hw-thursday: var(--edifice-red);
+  --hw-friday: var(--edifice-orange);
+  --hw-saturday: var(--edifice-yellow);
   --hw-border: #3889c1;
   --hw-text: #414254;
 }
@@ -21,47 +21,16 @@
 }
 
 /* Breadcrumb — "Carnet d'activités" above the notebook */
-.notebook-breadcrumb {
-  font-size: 3.6rem;
-  font-weight: 700;
-  color: var(--hw-border);
-  margin: 24px 0 16px;
-}
-
 /* Card wrapping metadata + notebook book — white panel on grey page background */
 .notebook-card {
   background: #fff;
   border-radius: 2px;
-  padding: 20px;
-  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-}
-
-/* EFF Layout adds bg-white on <main> — override to show the grey page background on NEO theme only */
-[data-product='neo'] main.bg-white {
-  background-color: transparent !important;
-}
-
-.notebook-breadcrumb a {
-  color: var(--hw-border);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.notebook-breadcrumb a:hover {
-  color: #ff8d2e;
-  text-decoration: none;
+  padding: 20px 0;
 }
 
 /* Metadata — notebook title + author/date info */
 .notebook-metadata {
   margin: 0 0 15px;
-}
-
-.notebook-metadata h2 {
-  font-size: 2rem;
-  font-weight: normal;
-  margin: 0 0 4px;
-  color: var(--hw-border);
 }
 
 .notebook-metadata em {
@@ -149,9 +118,10 @@
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+  text-transform: uppercase;
   margin: 0;
   font-weight: normal;
-  font-family: 'Roboto', sans-serif;
+  font-family: var(--edifice-family-primary);
   color: var(--notebook-border-color, var(--hw-border));
 }
 
@@ -252,9 +222,10 @@
 }
 
 .notebook-side-week-tab-label {
-  font-size: 1.4rem;
+  font-size: 2.4rem;
   letter-spacing: 1px;
   text-transform: uppercase;
+  font-family: var(--edifice-family-primary);
 }
 
 /* Day tabs */
@@ -264,8 +235,8 @@
   border-radius: 0 20px 20px 0;
   margin-bottom: 5px;
   text-transform: uppercase;
-  font-size: 2rem;
-  font-family: 'Roboto', sans-serif;
+  font-size: 2.4rem;
+  font-family: var(--edifice-family-primary);
   cursor: pointer;
   opacity: 0.5;
   transition: all 0.25s ease-in-out 0s;
@@ -322,7 +293,16 @@
   font-weight: bold;
   letter-spacing: 1px;
   white-space: nowrap;
-  font-size: 1.6rem;
+  font-size: 2.4rem;
+}
+
+[data-product='neo'] {
+  .notebook-side-week-tab-label {
+    font-size: 1.8rem;
+  }
+  .notebook-side-tab-label {
+    font-size: 1.8rem;
+  }
 }
 
 /* Table — entries table inside content */
@@ -742,6 +722,23 @@
     margin: 0;
     padding: 0 15px;
   }
+
+  /* During editing, stack subject and editor vertically (matches mobile layout)
+     at the same breakpoint as the day tabs moving to the top row. */
+  .daily-view .homework-entry--editing {
+    flex-wrap: wrap;
+  }
+
+  .daily-view .homework-entry--editing .homework-entry-subject {
+    flex: 1;
+    min-width: 0;
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .daily-view .homework-entry--editing .homework-entry-content {
+    flex-basis: 100%;
+  }
 }
 
 /* Responsive — small tablet */
@@ -830,6 +827,17 @@
   flex: 0 0 200px;
 }
 
+@media screen and (max-width: 600px) {
+  .recurrence-row {
+    flex-direction: column;
+  }
+
+  .recurrence-frequency-col {
+    flex: none;
+    width: 100%;
+  }
+}
+
 /* Bootstrap forces position:absolute + content-box sizing on .modal-header .btn-close
    which offsets the hover zone from the SVG icon. Reset to EFF btn-icon behaviour. */
 .modal-header .btn-close {
@@ -848,5 +856,18 @@
     border-radius: 0;
     padding: 0;
     box-shadow: none;
+  }
+
+  /* overflow:auto + z-index on a positioned element creates a stacking context
+     that traps modals (recurrence, multimedia linker) behind the notebook on
+     small screens. Switch to visible so the page scroll handles overflow. */
+  .notebook-content {
+    overflow: visible;
+    padding: 0;
+  }
+
+  /* Remove entry content padding for a flush mobile layout. */
+  .daily-view .homework-entry-content {
+    padding: 10px 0;
   }
 }

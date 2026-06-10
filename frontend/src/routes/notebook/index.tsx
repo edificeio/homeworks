@@ -1,8 +1,13 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { LoadingScreen } from '@edifice.io/react';
+import {
+  AppHeader,
+  Breadcrumb,
+  LoadingScreen,
+  useEdificeClient,
+  useUser,
+} from '@edifice.io/react';
 import { useTranslation } from 'react-i18next';
-import { useUser } from '@edifice.io/react';
 import { DaySidebar, ErrorBoundary, NotebookLayout } from '~/components';
 import { WeekView, DayView, type DayViewHandle } from '~/features';
 import {
@@ -34,6 +39,7 @@ import { useNotebookMutations } from '~/hooks';
 export const NotebookRoute = () => {
   const { resourceId } = useParams<{ resourceId: string }>();
   const { t, i18n } = useTranslation('homeworks');
+  const { currentApp } = useEdificeClient();
   const { user } = useUser();
 
   const homeworkId = resourceId ?? '';
@@ -154,9 +160,9 @@ export const NotebookRoute = () => {
 
   return (
     <div className="notebook" data-testid="homeworks-notebook">
-      <h1 className="notebook-breadcrumb">
-        <a href="/homeworks">{t('homeworks.breadcrumb.home')}</a>
-      </h1>
+      <AppHeader>
+        {currentApp && <Breadcrumb app={currentApp} name={notebook.title} />}
+      </AppHeader>
 
       <div className="notebook-card">
         <NotebookMetadata notebook={notebook} modifiedLabel={modifiedLabel} />

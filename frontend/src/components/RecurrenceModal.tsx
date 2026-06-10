@@ -159,7 +159,12 @@ export const RecurrenceModal = ({
         <Modal.Body>
           <Flex direction="column" gap="16">
             {/* Frequency + Days on the same row */}
-            <Flex gap="16" align="start" justify="between">
+            <Flex
+              gap="16"
+              align="start"
+              justify="between"
+              className="recurrence-row"
+            >
               <Flex
                 direction="column"
                 gap="8"

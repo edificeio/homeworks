@@ -151,6 +151,7 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
       onEditingChange?.(editingId !== null);
     }, [editingId, onEditingChange]);
 
+    const isAnyEditing = editingId !== null || newEntry !== null;
     const entries = day?.entries ?? [];
 
     if (entries.length === 0 && !newEntry && !canEdit) {
@@ -193,7 +194,7 @@ export const DayView = forwardRef<DayViewHandle, DayViewProps>(
                   <EntryReadView
                     entry={entry}
                     repeats={repeats}
-                    canEdit={canEdit}
+                    canEdit={canEdit && !isAnyEditing}
                     canToggleStatus={canToggleStatus}
                     isFinished={statusMap.get(entry._id) ?? false}
                     isLoading={isLoading}
