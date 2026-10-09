@@ -42,8 +42,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@edifice.io/react": "develop",
-      "@edifice.io/client": "develop",
+      "@edifice.io/react": "develop-enabling",
+      "@edifice.io/client": "develop-enabling",
       "@tanstack/react-query": "5.90.21",
       "react": "18.3.1",
       "react-dom": "18.3.1"
