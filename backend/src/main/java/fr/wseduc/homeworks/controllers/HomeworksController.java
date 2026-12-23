@@ -1,6 +1,5 @@
 package fr.wseduc.homeworks.controllers;
 
-import static fr.wseduc.webutils.Utils.handlerToAsyncHandler;
 import static org.entcore.common.http.response.DefaultResponseHandler.arrayResponseHandler;
 import static org.entcore.common.http.response.DefaultResponseHandler.defaultResponseHandler;
 
@@ -42,7 +41,8 @@ import org.vertx.java.core.http.RouteMatcher;
 public class HomeworksController extends MongoDbControllerHelper {
 
 	//Computation service
-	private final HomeworksService homeworksService;
+	private HomeworksService homeworksService;
+	private final String notebookCollection;
 	private EventHelper eventHelper;
 	static final String RESOURCE_NAME = "homework";
 	static final String ACTIVITY_RESOURCE_NAME = "homework_activity";
@@ -66,7 +66,7 @@ public class HomeworksController extends MongoDbControllerHelper {
 	public HomeworksController(String collection, final HomeworksExplorerPlugin plugin) {
 		super(collection);
 		this.explorerPlugin = plugin;
-		homeworksService = new HomeworksServiceMongoImpl(collection, plugin);
+		this.notebookCollection = collection;
 		final EventStore eventStore = EventStoreFactory.getFactory().getEventStore(Homeworks.class.getSimpleName());
 		this.eventHelper = new EventHelper(eventStore);
 	}
@@ -74,6 +74,8 @@ public class HomeworksController extends MongoDbControllerHelper {
 	@Override
 	public void init(Vertx vertx, JsonObject config, RouteMatcher rm, Map<String, fr.wseduc.webutils.security.SecuredAction> securedActions) {
 		super.init(vertx, config, rm, securedActions);
+		// built here rather than in the constructor: the service needs the event bus
+		this.homeworksService = new HomeworksServiceMongoImpl(notebookCollection, explorerPlugin, vertx.eventBus());
 		final Map<String, List<String>> groupedActions = new HashMap<>();
 		this.setShareService(this.explorerPlugin.createShareService(groupedActions));
 	}
@@ -642,29 +644,8 @@ public class HomeworksController extends MongoDbControllerHelper {
 				renderJson(request, new JsonArray());
 				return;
 			}
-			if ("Relative".equals(user.getType())) {
-				renderEntryStatuses(request,
-						this.homeworksService.getEntriesStatus(homeworkId, entryId, repeatId, user, null));
-				return;
-			}
-
-			// get relatives in order to retrieve potential relatives status change
-			JsonObject message = new JsonObject()
-					.put("action", "getUserRelatives")
-					.put("userId", user.getUserId());
-
-			eb.request("directory", message, handlerToAsyncHandler(messageRes -> {
-				JsonArray relatives = null;
-
-				JsonObject body = messageRes.body();
-				if ("ok".equals(body.getString("status"))) {
-					relatives = body.getJsonArray("result");
-				}
-
-				// call the homeworks service to get entries status
-				renderEntryStatuses(request,
-						this.homeworksService.getEntriesStatus(homeworkId, entryId, repeatId, user, relatives));
-			}));
+			renderEntryStatuses(request,
+					this.homeworksService.getEntriesStatus(homeworkId, entryId, repeatId, user));
 		});
 	}
 

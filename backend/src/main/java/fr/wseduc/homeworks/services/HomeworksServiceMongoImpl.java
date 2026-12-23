@@ -1,7 +1,10 @@
 package fr.wseduc.homeworks.services;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Set;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
@@ -9,6 +12,7 @@ import fr.wseduc.homeworks.explorer.HomeworksExplorerPlugin;
 import fr.wseduc.homeworks.to.EntryStatus;
 import io.vertx.core.Future;
 import io.vertx.core.Promise;
+import io.vertx.core.eventbus.EventBus;
 import io.vertx.core.logging.Logger;
 import io.vertx.core.logging.LoggerFactory;
 import org.entcore.common.explorer.IdAndVersion;
@@ -37,10 +41,12 @@ public class HomeworksServiceMongoImpl extends MongoDbCrudService implements Hom
 	private final String collection;
 	private final MongoDb mongo;
 	private final HomeworksExplorerPlugin explorerPlugin;
+	private final EventBus eb;
 
-	public HomeworksServiceMongoImpl(final String collection, final HomeworksExplorerPlugin plugin) {
+	public HomeworksServiceMongoImpl(final String collection, final HomeworksExplorerPlugin plugin, final EventBus eb) {
 		super(collection);
 		this.explorerPlugin = plugin;
+		this.eb = eb;
 		this.collection = collection;
 		this.mongo = MongoDb.getInstance();
 	}
@@ -302,8 +308,52 @@ public class HomeworksServiceMongoImpl extends MongoDbCrudService implements Hom
 	}
 
 	@Override
-	public Future<List<EntryStatus>> getEntriesStatus(String homeworkId, String entryId, String repeatId, UserInfos user,
-													  JsonArray relatives) {
+	public Future<List<EntryStatus>> getEntriesStatus(String homeworkId, String entryId, String repeatId, UserInfos user) {
+		// students to look relatives for: the student himself, or the children of the relative
+		// (so that relatives of a same child share their statuses)
+		final List<String> studentIds = "Student".equals(user.getType())
+				? Collections.singletonList(user.getUserId())
+				: (user.getChildrenIds() != null ? user.getChildrenIds() : Collections.emptyList());
+		return getRelativeIds(studentIds).compose(relativeIds ->
+				findEntriesStatus(homeworkId, entryId, repeatId, getStatusUserIds(user, relativeIds)));
+	}
+
+	/**
+	 * Get the ids of the relatives of the given students from the directory, in a single bus call
+	 * (one neo4j query whatever the number of students).
+	 * A failing lookup is ignored so that the user still gets at least his own statuses.
+	 * @param studentIds ids of the students
+	 * @return distinct ids of the relatives of all the students, never fails
+	 */
+	private Future<List<String>> getRelativeIds(List<String> studentIds) {
+		if (studentIds.isEmpty()) {
+			return Future.succeededFuture(Collections.emptyList());
+		}
+		final JsonObject message = new JsonObject()
+				.put("action", "list-relatives")
+				.put("userIds", new JsonArray(new ArrayList<>(studentIds)));
+		return eb.<JsonObject>request("directory", message)
+				.map(res -> {
+					final JsonObject body = res.body();
+					if (!"ok".equals(body.getString("status"))) {
+						log.warn("[getRelativeIds] failed to get relatives of " + studentIds + " : "
+								+ body.getString("message"));
+						return Collections.<String>emptyList();
+					}
+					return body.getJsonArray("result", new JsonArray()).stream()
+							.filter(JsonObject.class::isInstance)
+							.map(relative -> ((JsonObject) relative).getString("id"))
+							.filter(id -> id != null && !id.isEmpty())
+							.collect(Collectors.toList());
+				})
+				.otherwise(error -> {
+					log.warn("[getRelativeIds] failed to get relatives of " + studentIds, error);
+					return Collections.emptyList();
+				});
+	}
+
+	private Future<List<EntryStatus>> findEntriesStatus(String homeworkId, String entryId, String repeatId,
+														List<String> userIds) {
 		final Promise<List<EntryStatus>> promise = Promise.promise();
 
 		// mongo filter
@@ -316,7 +366,6 @@ public class HomeworksServiceMongoImpl extends MongoDbCrudService implements Hom
 		filter.repeatId.ifPresent(id -> filters.add(eq("repeatId", id)));
 
 		// add userIds to the filters (see getStatusUserIds method for more information about userIds to retrieve)
-		final List<String> userIds = getStatusUserIds(user, relatives);
 		filters.add(in("userId", userIds));
 
 		mongo.find(HOMEWORK_ENTRIES_STATUS, MongoQueryBuilder.build(and(filters)), MongoDbResult.validResultsHandler(event -> {
@@ -336,36 +385,22 @@ public class HomeworksServiceMongoImpl extends MongoDbCrudService implements Hom
 	/**
 	 * Get userIds to add to entry statys retrieval, rules to follow:
 	 * - current user is a student: get relative Ids + current user id
-	 * - current user is a relative: get children Ids + current user id
+	 * - current user is a relative: get children Ids + children's relative Ids (other parents) + current user id
 	 * @param user the current user
-	 * @param relatives relatives retrieved from the bus call getUserRelatives, may be empty
-	 * @return List of user ids (String)
+	 * @param relativeIds ids of the relatives of the student, or of the relative's children, may be null
+	 * @return List of distinct user ids (String)
 	 */
-	protected List<String> getStatusUserIds(UserInfos user, JsonArray relatives) {
-		final List<String> userIds = new ArrayList<>();
+	protected List<String> getStatusUserIds(UserInfos user, List<String> relativeIds) {
+		final Set<String> userIds = new LinkedHashSet<>();
 
 		userIds.add(user.getUserId());
 		if ("Relative".equals(user.getType()) && user.getChildrenIds() != null) {
 			userIds.addAll(user.getChildrenIds());
 		}
-
-		if ("Student".equals(user.getType()) && relatives != null && !relatives.isEmpty()) {
-			for (Object relative : relatives) {
-				if (!(relative instanceof JsonObject)) {
-					continue;
-				}
-				final JsonObject relativeData = ((JsonObject) relative)
-						.getJsonObject("relative", new JsonObject())
-						.getJsonObject("data");
-				if (relativeData != null) {
-					final String relativeId = relativeData.getString("id");
-					if (relativeId != null && !relativeId.isEmpty()) {
-						userIds.add(relativeId);
-					}
-				}
-			}
+		if (relativeIds != null) {
+			userIds.addAll(relativeIds);
 		}
-		return userIds;
+		return new ArrayList<>(userIds);
 	}
 
 	@Override

@@ -42,8 +42,11 @@ public interface HomeworksService {
 
 	public void deleteEntry(String id, JsonObject data, Handler<Either<String, JsonObject>> handler);
 
-	Future<List<EntryStatus>> getEntriesStatus(String homeworkId, String entryId, String repeatId, UserInfos user,
-											   JsonArray relatives);
+	/**
+	 * Get the entry statuses of the user and of the members of his family (relatives of the student,
+	 * or children of the relative and their other relatives).
+	 */
+	Future<List<EntryStatus>> getEntriesStatus(String homeworkId, String entryId, String repeatId, UserInfos user);
 
 	Future<JsonObject> updateEntryStatus(EntryId id, UserInfos user, boolean finished);
 
